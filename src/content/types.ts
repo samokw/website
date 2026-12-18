@@ -8,6 +8,7 @@ export type RoleLine = {
 export type ProjectEntry = {
   name: string;
   url?: string;
+  sourceUrl?: string;
   summary?: string;
   technology?: string;
   image?: string;
@@ -25,6 +26,7 @@ export type WorkExperienceEntry = {
   location: string;
   date: string;
   responsibilities: string[];
+  publication?: WritingEntry;
   image?: string;
 };
 

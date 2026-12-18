@@ -4,13 +4,14 @@ export const site: SiteContent = {
   meta: {
     title: "sam's portfolio",
     description:
-      "Recent Software Engineering graduate from the University of Guelph. Statistics and cloud infrastructure.",
+      "Samuel Okwusiuno, a software engineering graduate from the University of Guelph. Projects and notes on automation, infrastructure, and site reliability.",
   },
   name: "samuel okwusiuno",
   hero: {
-    greeting: "hi, i'm samuel",
+    greeting: "hi, i'm sam",
     lines: [
-      "i’m interested in building innovative and efficient applications, with a strong interest in production engineering and cloud infrastructure. i enjoy thinking about how to make systems reliable, scalable, and practical. i’m also a big chelsea fc fan, and i’m always open to working with others on exciting projects.",
+      "previously worked on ai operations @ opendoor",
+      "i’m into site reliability, cloud infrastructure, and chelsea fc.",
     ],
     portrait: {
       src: "/IMG_7316.jpeg",
@@ -29,6 +30,37 @@ export const site: SiteContent = {
   ],
   previously: [],
   projects: [
+    {
+      name: "Housing Index",
+      url: "https://metropolitan.foundre.app",
+      sourceUrl: "https://github.com/samokw/metropolitan",
+      summary: "A dashboard for comparing housing starts and labour market trends in Toronto and Hamilton.",
+      technology: "Python, MariaDB, Spring Boot, React, TypeScript, Linux, Docker Compose",
+      description: [
+        "I built Python pipelines to load Statistics Canada data into MariaDB. The first version took over eight minutes to import 113,001 labour records.",
+        "Batching the SQL writes brought database round trips down from 226,000 to 23. The same import then took about two seconds.",
+        "I deployed the app to a Linux VPS with GitHub Actions, Docker Compose, and Caddy. I set up Prometheus, Grafana, alerts, and external health checks and measured 99.981% uptime over 30 days.",
+      ],
+    },
+    {
+      name: "MLH Production Engineering Hackathon",
+      url: "https://github.com/samokw/PE-Hackathon-2026",
+      summary: "At the April 2026 hackathon, I worked on how to tell when a URL shortener was failing and how to get it running again.",
+      technology: "Python, Flask, PostgreSQL, Prometheus, Grafana, Loki, systemd",
+      description: [
+        "I added metrics for request volume, errors, and latency, then connected Grafana to Loki so I could inspect structured logs alongside those metrics.",
+        "I automated deployments to a DigitalOcean virtual machine with GitHub Actions. Each deployment restarted the service through systemd.",
+        "I wrote a runbook for outages and spikes in HTTP 5xx errors, including how to inspect service logs and check PostgreSQL health.",
+      ],
+    },
+    {
+      name: "Foundre Preview Environments",
+      summary: "A prototype for giving reviewers a separate preview of each pull request.",
+      technology: "Go, GitHub webhooks, Kubernetes",
+      description: [
+        "I built a Go service that listens for GitHub webhooks and generates three Kubernetes manifests for each preview. A Deployment defines what runs, a Service connects to it, and an Ingress routes web traffic to it.",
+      ],
+    },
     {
       name: "APEX – Accessibility Scanner with XRPL Escrow",
       url: "https://github.com/samokw/apex",
@@ -51,21 +83,8 @@ export const site: SiteContent = {
       technology:
         "AWS Lambda, API Gateway, DynamoDB, S3, Python, React",
       description: [
-        "Architected and deployed a serverless platform on AWS where students can publish web projects to unique S3 static-hosted URLs using presigned uploads and ZIP extraction.",
-        "Built an event-driven backend with 5 Lambda functions for authentication, project CRUD, deployment pipelines, and lightweight analytics, using DynamoDB and S3 for scalable low-cost infrastructure.",
-      ],
-    },
-    {
-      name: "Housing Index",
-      url: "https://metropolitan.foundre.app",
-      summary:
-        "Full-stack analytics platform for Toronto and Hamilton housing and labour market data.",
-      technology: "Spring Boot, React, TypeScript, Python, MariaDB, Docker",
-      description: [
-        "Built a full-stack analytics platform with Spring Boot, React, TypeScript, and MariaDB to aggregate, query, and visualize housing and labour market datasets for Toronto and Hamilton.",
-        "Developed Python ETL pipelines to collect, transform, and load Statistics Canada housing starts, labour force microdata, and annual labour force rates into a relational database.",
-        "Eliminated 225,977 redundant SQL round-trips by replacing per-row inserts with batched bulk writes, reducing ETL load time from 8+ minutes to about 2 seconds for 113,001 labour records.",
-        "Deployed to a VPS using Docker Compose, GitHub Actions, and Caddy, with Prometheus, Grafana, alerting, and external uptime monitoring.",
+        "Students upload a ZIP file through a presigned S3 link. Five Python Lambda functions handle authentication, project management, deployment, and analytics.",
+        "I added input validation and status tracking so students could see whether a deployment failed during upload, processing, or publishing.",
       ],
     },
     {
@@ -123,26 +142,37 @@ export const site: SiteContent = {
   writing: [],
   workExperience: [
     {
-      title: "Undergraduate Researcher (Course Credit)",
-      company: "University of Guelph, Student Mental Health Study",
-      location: "Guelph, ON",
-      date: "Jan 2025 – Apr 2025",
+      title: "Operations Specialist",
+      company: "Opendoor",
+      location: "Toronto, ON",
+      date: "June 2026 – Dec 2026",
       responsibilities: [
-        "Co-authored a peer-reviewed conference paper on burnout among Canadian undergraduate students using latent profile analysis.",
-        "Analyzed data from over 1,000 survey responses and helped develop 3 recommendations to improve mental health support in computer science programs.",
-        "Presented findings to 4 faculty members and contributed to ongoing research on undergraduate burnout and student wellbeing.",
+        "I built a Google Apps Script pipeline that fetched records over HTTP, removed duplicates, and published validated data to Google Sheets. Daily processing went from an hour to 15 minutes.",
+        "I prototyped an AI tool that categorized, prioritized, and routed more than 2,000 cases. It cut escalation review time by 80%.",
+        "I built a browser automation tool that scanned 5,000 pages a day and reduced review time from 30 seconds to 5 seconds per page.",
       ],
     },
     {
       title: "Coding Instructor",
       company: "Zebra Robotics",
       location: "Brampton, ON",
-      date: "June 2023 – Present",
+      date: "June 2023 – May 2026",
       responsibilities: [
-        "Designed and delivered hands-on programming curriculum in C, Python, Java, JavaScript, and HTML/CSS for 30 students across camps, focusing on applied web development, robotics, and algorithmic practice.",
-        "Facilitated interactive technical workshops for 150+ students covering AI fundamentals, programming, and robotics through live demos, debugging sessions, and hands-on coding activities.",
+        "I taught programming and robotics to more than 150 students. When a project got stuck, we debugged it together, working through what the code was doing and why.",
+        "I designed and taught courses in Python, Java, JavaScript, C, and HTML/CSS for groups of up to 30 students. We covered web development, robotics, and algorithms.",
       ],
       image: "/zebra.webp",
+    },
+    {
+      title: "Undergraduate Researcher",
+      company: "University of Guelph, Student Mental Health Study",
+      location: "Guelph, ON",
+      date: "Jan 2025 – Apr 2025",
+      responsibilities: [
+        "I analyzed more than 1,000 survey responses and presented three recommendations to faculty for improving mental health support in computer science programs.",
+        "I co-authored a peer-reviewed paper on burnout among Canadian undergraduates using latent profile analysis.",
+      ],
+      publication: { title: "read the ICERI 2025 paper", url: "https://doi.org/10.21125/iceri.2025.0715" },
     },
   ],
   socials: [
@@ -153,6 +183,6 @@ export const site: SiteContent = {
   nav: [
     { href: "/blog", name: "blog" },
     { href: "/experience", name: "experience" },
-    { href: "/Samuel_Software_Resume.pdf", name: "resume", external: true },
+    { href: "/Samuel_Okwusiuno_SRE_Resume.pdf", name: "resume", external: true },
   ],
 };

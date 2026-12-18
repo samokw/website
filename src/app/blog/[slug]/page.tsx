@@ -26,6 +26,7 @@ function formatDateLong(iso: string) {
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return iso;
   return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -43,7 +44,7 @@ export default async function BlogPostPage({ params }: Props) {
   const toc = getTocFromMarkdown(post.content);
 
   return (
-    <div className="pb-14 md:-ml-[206px] md:grid md:w-[766px] md:grid-cols-[150px_minmax(0,560px)] md:items-start md:gap-x-14">
+    <div className="pb-14 md:grid md:grid-cols-[150px_minmax(0,1fr)] md:items-start md:gap-x-14 md:ml-[max(-206px,340px_-_50vw)]">
       {toc.length > 0 ? (
         <aside className="sticky top-10 hidden pt-[6px] md:block">
           <TableOfContents entries={toc} />
@@ -54,7 +55,8 @@ export default async function BlogPostPage({ params }: Props) {
 
       <article className="min-w-0">
         <header className="mb-9">
-          <h1 className="max-w-[440px] text-[30px] font-normal leading-tight tracking-[-0.01em] text-[var(--foreground)] lowercase">
+          <p className="entry-number mb-4">scene 01 · blog</p>
+          <h1 className="page-title">
             {post.title}
           </h1>
           <p className="mt-5 text-[14px] leading-relaxed text-[var(--soft)] lowercase">

@@ -7,31 +7,170 @@ html {
 }
 
 :root {
-  --background: #191918;
-  --foreground: #f1f0ee;
-  --muted: #aaa7a2;
-  --soft: #77736d;
-  --link: #f7f4ef;
-  --link-underline: rgba(241, 240, 238, 0.26);
-  --border: rgba(241, 240, 238, 0.1);
+  color-scheme: dark;
+  --background: #000;
+  --foreground: #f5f5f5;
+  --serif: Georgia, "Times New Roman", serif;
+  --accent: #ff7564;
+  --muted: #b7b7b7;
+  --soft: #969696;
+  --link: #fafafa;
+  --link-underline: rgb(255 255 255 / 26%);
+  --border: rgb(255 255 255 / 10%);
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--background) url("/black-paper.png") repeat;
 }
 
-.font-body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+.site-main:not(:has(> .scenes-home)) {
+  padding-block: 3rem 4rem;
 }
 
-.font-display {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+.site-column,
+.site-main:not(:has(> .scenes-home)) {
+  width: min(100% - 2.5rem, 640px);
+  margin-inline: auto;
+}
+
+body:has(.scene-nav [data-scene="experience"][aria-current]) {
+  --accent: #8baaff;
+}
+
+/* The cover, navigation tabs and section headings use the same printed stock. */
+.scene-paper {
+  position: relative;
+  isolation: isolate;
+  font-family: var(--serif);
+  background-color: var(--paper, #f6f0e1);
+  color: var(--ink, #130e09);
+}
+
+.scene-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/black-paper.png") repeat;
+  filter: brightness(4) invert(1);
+  mix-blend-mode: multiply;
+  opacity: 0.54;
+}
+
+[data-scene="blog"] { --paper: #fa4631; }
+[data-scene="experience"] { --paper: #224add; --ink: #fffcf2; }
+[data-scene="resume"] { --paper: #ffda36; }
+
+.scene-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2.5rem;
+}
+
+.scene-nav {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.scene-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-size: 1rem;
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  transform: rotate(-3deg);
+  box-shadow: 0 3px 7px #0006;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.scene-nav a:nth-child(even) { transform: rotate(3deg); }
+.scene-nav a[aria-current] {
+  transform: translateY(-5px);
+  box-shadow: 0 4px #090909, 0 5px var(--accent);
+}
+
+.scene-nav a:is(:hover, :focus-visible) {
+  transform: translateY(-9px);
+  filter: brightness(1.1);
+}
+
+.scene-heading {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 10rem;
+  color: var(--ink, #130e09);
+  font: 3rem/1.1 var(--serif);
+  text-align: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.scene-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.scene-label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.scene-label span {
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.page-title {
+  font: 2.75rem/1.12 var(--serif);
+  color: #faf7ef;
+  text-transform: lowercase;
+  text-wrap: balance;
+}
+
+.editorial-title {
+  font: 1.6rem/1.25 var(--serif);
+  color: #faf7ef;
+  text-wrap: pretty;
+}
+
+.entry-number {
+  font: italic 1rem/1.5 var(--serif);
+  color: var(--accent);
+}
+
+@media (max-width: 580px) {
+  .scene-header { flex-direction: column; gap: 1.25rem; padding-top: 2rem; }
+  .scene-nav { gap: 0.3rem; }
+  .scene-nav a { font-size: 0.9375rem; padding-inline: 0.6rem; }
+  .site-main:not(:has(> .scenes-home)) { padding-top: 1.75rem; }
+  .scene-heading { min-height: 8rem; font-size: 2.5rem; }
+  .page-title { font-size: 2.125rem; }
+  .editorial-title { font-size: 1.375rem; }
+}
+
+@media (max-width: 359px) {
+  .scene-nav a { padding-inline: 0.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scene-nav a { transition: none; }
+  .scene-nav a:is(:hover, :focus-visible) { transform: none; }
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 ::selection {
-  background-color: rgba(241, 240, 238, 0.18);
+  background-color: color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--foreground);
 }
 

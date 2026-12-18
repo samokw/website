@@ -63,7 +63,7 @@ export function TableOfContents({
 
   return (
     <nav ref={scrollContainerRef} className={className} aria-label="Table of contents">
-      <h2 className="mb-4 text-[15px] font-normal text-[var(--muted)] lowercase">
+      <h2 className="mb-4 text-lg italic font-[family-name:var(--serif)] lowercase">
         contents
       </h2>
       <ul className="space-y-3 text-[14px] leading-snug text-[var(--soft)]">
@@ -74,16 +74,17 @@ export function TableOfContents({
           >
             <a
               href={`#${item.id}`}
+              aria-current={activeId === item.id ? "location" : undefined}
               onClick={(event) => {
                 event.preventDefault();
                 event.currentTarget.blur();
                 document.getElementById(item.id)?.scrollIntoView({
-                  behavior: "smooth",
+                  behavior: "auto",
                   block: "start",
                 });
               }}
               className={`lowercase transition-colors hover:text-[var(--foreground)] ${
-                activeId === item.id ? "text-[var(--foreground)]" : ""
+                activeId === item.id ? "text-[var(--accent)]" : ""
               }`}
             >
               {item.text}

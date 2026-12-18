@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { SceneLink, SceneTitle } from "../component/scene";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getPostPreviews } from "@/lib/blog";
 import { site } from "@/content/site";
@@ -12,6 +13,7 @@ function formatDate(iso: string) {
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return iso;
   return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "UTC",
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -22,39 +24,43 @@ export default function BlogIndexPage() {
   const posts = getPostPreviews();
 
   return (
-    <div>
-    <section className="pb-12">
-      <h1 className="mb-8 text-[30px] font-normal leading-tight tracking-[-0.01em] text-[var(--foreground)]">
-        blog
-      </h1>
+    <section className="lowercase">
+      <SceneTitle name="blog" />
 
       {posts.length === 0 ? (
-        <p className="text-[15px] text-[var(--muted)]">Nothing here yet — check back soon.</p>
+        <p className="mt-8 text-[15px] text-[var(--muted)]">Nothing here yet — check back soon.</p>
       ) : (
-        <ul className="space-y-7">
-          {posts.map((post) => (
+        <ul className="mt-5 divide-y divide-[var(--border)]">
+          {posts.map((post, index) => (
             <li key={post.slug}>
-              <Link
+              <SceneLink
                 href={`/blog/${post.slug}`}
-                className="block text-[15px] leading-relaxed text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+                className="group flex items-baseline gap-4 py-7 sm:gap-7"
               >
-                {post.title}
-              </Link>
-              {post.date ? (
-                <p className="mt-1 text-[13px] tabular-nums text-[var(--soft)]">
-                  {formatDate(post.date)}
-                </p>
-              ) : null}
-              {post.description ? (
-                <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[var(--soft)]">
-                  {post.description}
-                </p>
-              ) : null}
+                <span className="entry-number">
+                  {String(posts.length - index).padStart(2, "0")}
+                </span>
+                <div className="flex-1">
+                  {post.date && (
+                    <time dateTime={post.date} className="text-sm tabular-nums text-[var(--soft)]">
+                      {formatDate(post.date)}
+                    </time>
+                  )}
+                  <h2 className="editorial-title mt-1.5 group-hover:text-[var(--accent)]">
+                    {post.title}
+                  </h2>
+                  {post.description && (
+                    <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">
+                      {post.description}
+                    </p>
+                  )}
+                </div>
+                <ArrowRight size={18} className="shrink-0 text-[var(--soft)] group-hover:text-[var(--accent)]" aria-hidden />
+              </SceneLink>
             </li>
           ))}
         </ul>
       )}
     </section>
-    </div>
   );
 }
