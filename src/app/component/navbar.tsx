@@ -1,58 +1,40 @@
-import Link from "next/link";
-import { site } from "@/content/site";
+"use client";
 
-type HeaderLink = {
-  key: string;
-  href: string;
-  name: string;
-  external?: boolean;
-};
+import { SceneLink } from "./scene";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { site } from "@/content/site";
+import type { NavEntry } from "@/content/types";
+import SocialLinks from "./social-links";
+
+const links: NavEntry[] = [{ href: "/", name: "home" }, ...site.nav];
 
 export default function Navbar() {
-  const { nav } = site;
-
-  const links: HeaderLink[] = [
-    {
-      key: "/",
-      href: "/",
-      name: "home",
-    },
-    ...nav.map((item) => ({
-      key: item.href,
-      href: item.href,
-      name: item.name,
-      external: item.external,
-    })),
-  ];
+  const path = usePathname();
+  if (path === "/") return null;
 
   return (
-    <header className="mx-auto max-w-[560px] px-8 pt-10 sm:px-6">
-      <div className="flex items-center justify-end">
-        <nav
-          className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-sm text-[var(--muted)]"
-          id="nav"
-          aria-label="Primary"
-        >
-          {links.map((item) => (
-            <span key={item.key}>
-              {item.external ? (
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-[var(--foreground)]"
-                >
-                  {item.name}
-                </a>
-              ) : (
-                <Link href={item.href} className="transition-colors hover:text-[var(--foreground)]">
-                  {item.name}
-                </Link>
-              )}
-            </span>
-          ))}
-        </nav>
-      </div>
+    <header className="site-column scene-header">
+      <nav aria-label="Primary" className="scene-nav">
+        {links.map(({ name, href, external }) => {
+          const active = path === href || path.startsWith(href + "/");
+          return (
+            <SceneLink
+              key={href}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              aria-current={active ? "page" : undefined}
+              data-scene={name}
+              className="scene-paper"
+            >
+              {name}
+              {external && <ArrowUpRight size={13} aria-hidden />}
+            </SceneLink>
+          );
+        })}
+      </nav>
+      <SocialLinks />
     </header>
   );
 }

@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Serif_4 } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
+import { SceneTransitions } from "./component/scene";
 import Navbar from "./component/navbar";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/content/site";
 
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  axes: ["SOFT", "WONK", "opsz"],
-});
-
-const body = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-body",
-});
+const sans = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: site.meta.title,
@@ -29,12 +20,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body className="font-body antialiased text-[var(--foreground)] bg-[var(--background)]">
+    <html lang="en" data-scroll-behavior="smooth" className={sans.className}>
+      <body className="antialiased">
         <div className="min-h-screen">
           <Navbar />
-          <main className="mx-auto max-w-[560px] px-8 py-10 sm:px-6 md:py-12">
+          <main className="site-main">
             {children}
+            <SceneTransitions />
             <Analytics />
             <SpeedInsights />
           </main>
